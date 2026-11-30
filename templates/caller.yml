@@ -2,9 +2,13 @@
 name: Thermonuclear review
 on:
   pull_request:
-    types: [opened, ready_for_review]
-permissions: { contents: read, pull-requests: write, id-token: write }
+    types: [opened, reopened, ready_for_review]
+permissions: { contents: read, pull-requests: write }
+concurrency:
+  group: thermonuclear-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 jobs:
   review:
-    uses: SoeltanIT/claude-review/.github/workflows/thermonuclear.yml@main
-    secrets: inherit
+    uses: SoeltanIT/claude-review/.github/workflows/thermonuclear.yml@<full-sha> # main
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
