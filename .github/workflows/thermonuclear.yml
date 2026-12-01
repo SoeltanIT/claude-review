@@ -14,7 +14,7 @@ jobs:
         with:
           repository: SoeltanIT/claude-review
           path: .review-skill
-      - run: mkdir -p .claude/skills && cp -R .review-skill/.claude/skills/* .claude/skills/
+      - run: mkdir -p ~/.claude/skills && cp -R .review-skill/.claude/skills/* ~/.claude/skills/
       - uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
