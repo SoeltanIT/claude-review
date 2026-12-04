@@ -19,7 +19,6 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          show_full_output: true
           prompt: |
             /thermonuclear-review PR #${{ github.event.pull_request.number }} in ${{ github.repository }}.
             Base branch: ${{ github.base_ref }}. Post findings as one PR comment via `gh pr comment`.
